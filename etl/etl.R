@@ -42,6 +42,7 @@ if (length(mit_bih_split) == 0 && file.exists(mit_bih_bundle)) {
   run_script("ETL/mit-bih/1-extract-split-bundle.R")
 }
 run_script("ETL/mit-bih/3-load-mit-bih.R")
+run_script("etl/mit-bih/4-load-mit-bih-50k.R")
 
 # Numenta Anomaly Benchmark (NAB)
 run_script("ETL/numenta/1-extract-numenta.R")

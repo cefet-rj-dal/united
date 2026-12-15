@@ -52,6 +52,11 @@ export_dataset <- function(name) {
 
   mini_df <- flatten_series(mini)
   full_df <- flatten_series(full)
+  metadata_names <- setdiff(
+    names(attributes(full)),
+    c("names", "class")
+  )
+  metadata <- attributes(full)[metadata_names]
 
   # mini -> pyharbinger CSV
   utils::write.csv(mini_df, file.path(PYHARB_DATA, paste0(name, ".csv")),
@@ -67,7 +72,8 @@ export_dataset <- function(name) {
     series_mini = if (is.null(names(mini))) as.character(seq_along(mini)) else names(mini),
     n_series_full = length(full),
     full_rows = nrow(full_df),
-    full_url = sprintf("%s/%s.csv.gz", RAW_BASE, name)
+    full_url = sprintf("%s/%s.csv.gz", RAW_BASE, name),
+    metadata = metadata
   )
 }
 
@@ -76,7 +82,11 @@ all_names <- sub("\\.RData$", "", list.files("data", pattern = "\\.RData$"))
 targets <- if (length(args) >= 1) args[[1]] else all_names
 
 manifest_path <- file.path(PYHARB_DATA, "manifest.json")
-manifest <- if (file.exists(manifest_path)) jsonlite::read_json(manifest_path) else list()
+manifest <- if (file.exists(manifest_path)) {
+  jsonlite::read_json(manifest_path, simplifyVector = TRUE)
+} else {
+  list()
+}
 
 for (nm in targets) {
   message("==> ", nm)
