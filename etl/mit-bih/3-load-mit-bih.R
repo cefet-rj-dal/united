@@ -1,10 +1,9 @@
 #########################################################
-## MIT-BIH - Build channel datasets (local split files or bundle)
+## MIT-BIH - Build the retained historical V2 channel dataset
 ## - Input: split MIT-BIH RData files in ETL/mit-bih/source/
 ##          (MIT-BIH-<name>.RData). Falls back to full bundle if present.
-## - Output: harbinger/mit_bih_MLII.RData, harbinger/mit_bih_V1.RData,
-##           data/mit_bih_V2.RData, data/mit_bih_V5.RData
-## - Notes: builds per-channel lists with idx/value/event/seq metadata
+## - Output: harbinger/mit_bih_V2.RData
+## - Notes: retained for compatibility with the original example
 ## - Dataset origin: https://canopus.eic.cefet-rj.br/data/MIT-BIH/MIT-BIH-Dataset.RData
 #########################################################
 
@@ -57,51 +56,11 @@ load_dataset <- function() {
 
 dataset <- load_dataset()
 
-# Build channel-specific datasets (MLII, V1, V2, V5)
+# Build the retained V2 channel-specific dataset.
 levels <- c('\'', '!', '"', '(', ')', '*', '/', '?', '@', '[', ']', '^', '`',
             '|', '~', '+', '=', 'A', 'a', 'B', 'D', 'e', 'E', 'F', 'f', 'J',
             'j', 'L', 'N', 'n', 'p', 'Q', 'R', 'r', 'S', 's', 't', 'T', 'u',
             'V', 'x')
-
-# MLII
-j <- 1
-mit_bih_MLII <- list()
-for (i in 1:length(dataset)) {
-  if (!is.null(dataset[[i]]$MLII)) {
-    data <- dataset[[i]]$MLII$signal
-    data <- data[, 1:4]
-    colnames(data) <- c("idx", "value", "event", "seq")
-    data$seqlen <- 50
-    data$seq <- factor(data$seq, levels = levels)
-    data$event <- FALSE
-    data$event[!is.na(data$seq)] <- TRUE
-    mit_bih_MLII[[j]] <- data
-    names(mit_bih_MLII)[j] <- sprintf("%s_MLII", names(dataset[i]))
-    j <- j + 1
-  }
-  if (j > 5) break
-}
-save(mit_bih_MLII, file = "harbinger/mit_bih_MLII.RData", compress = "xz")
-
-# V1
-j <- 1
-mit_bih_V1 <- list()
-for (i in 1:length(dataset)) {
-  if (!is.null(dataset[[i]]$V1)) {
-    data <- dataset[[i]]$V1$signal
-    data <- data[, 1:4]
-    colnames(data) <- c("idx", "value", "event", "seq")
-    data$seqlen <- 50
-    data$seq <- factor(data$seq, levels = levels)
-    data$event <- FALSE
-    data$event[!is.na(data$seq)] <- TRUE
-    mit_bih_V1[[j]] <- data
-    names(mit_bih_V1)[j] <- sprintf("%s_V1", names(dataset[i]))
-    j <- j + 1
-  }
-  if (j > 5) break
-}
-save(mit_bih_V1, file = "harbinger/mit_bih_V1.RData", compress = "xz")
 
 # V2
 j <- 1
@@ -122,24 +81,4 @@ for (i in 1:length(dataset)) {
   if (j > 5) break
 }
 save(mit_bih_V2, file = "harbinger/mit_bih_V2.RData", compress = "xz")
-
-# V5
-j <- 1
-mit_bih_V5 <- list()
-for (i in 1:length(dataset)) {
-  if (!is.null(dataset[[i]]$V5)) {
-    data <- dataset[[i]]$V5$signal
-    data <- data[, 1:4]
-    colnames(data) <- c("idx", "value", "event", "seq")
-    data$seqlen <- 50
-    data$seq <- factor(data$seq, levels = levels)
-    data$event <- FALSE
-    data$event[!is.na(data$seq)] <- TRUE
-    mit_bih_V5[[j]] <- data
-    names(mit_bih_V5)[j] <- sprintf("%s_V5", names(dataset[i]))
-    j <- j + 1
-  }
-  if (j > 5) break
-}
-save(mit_bih_V5, file = "harbinger/mit_bih_V5.RData", compress = "xz")
 

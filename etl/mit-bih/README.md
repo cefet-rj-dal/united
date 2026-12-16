@@ -1,28 +1,27 @@
-ETL: MIT‑BIH Arrhythmia Database (Selected Leads)
+ETL: Standardized MIT-BIH Motif Benchmarks
 
 Overview
 - Origin: MIT‑BIH Arrhythmia Database (downloaded RData bundle).
-- Goal: Extract selected ECG leads (MLII, V1, V2, V5), standardize schema, derive event markers from annotated beats, and publish package‑ready lists.
-- Schema (final per series): `idx` (integer index), `value` (numeric ECG value), `event` (logical, true where annotated beats occur), `seq` (factor beat symbol or NA), `seqlen` (window length, 50).
+- Goal: publish the first standardized, motif-labeled real-signal benchmark in three experimental scales while retaining V2 as the original historical example.
+- Benchmark schema: `idx`, `value`, `event`, `seq`, `seqlen`, `sample`, `raw_event`, `raw_seq`, `annotation_type`, and `subject`.
 
 Source Data
 - Bundle origin (manual download): https://canopus.eic.cefet-rj.br/data/MIT-BIH/MIT-BIH-Dataset.RData
 - Split into per-record files stored in `ETL/mit-bih/source/` as `MIT-BIH-<name>.RData`.
 
 Final Data (published in package)
-- `harbinger/mit_bih_MLII.RData`
-- `harbinger/mit_bih_V1.RData`
 - `harbinger/mit_bih_V2.RData`
-- `harbinger/mit_bih_V5.RData`
 - `harbinger/mit_bih_50k.RData`: frozen samples 50,001--100,000 from both
   leads of 39 independent subjects (78 series).
+- `harbinger/mit_bih_350k.RData`: samples 1--350,000 from the same cohort.
+- `harbinger/mit_bih_650k.RData`: samples 1--650,000 from the same cohort.
 
 ETL Code
 - `1-extract-split-bundle.R`: splits the original bundle into per-record RData files.
-- `3-load-mit-bih.R`: loads split files (or the bundle if present), extracts signals for each lead, converts annotations to `event`, saves lists per lead.
-- `4-load-mit-bih-50k.R`: builds the reproducible 50,000-observation research
-  benchmark, corrects the historical zero-/one-based annotation offset before
-  slicing, and preserves raw annotations for auditing.
+- `3-load-mit-bih.R`: retains the original V2 example dataset.
+- `4-load-mit-bih-benchmarks.R`: builds the standardized 50k, 350k, and 650k
+  motif benchmarks, corrects the historical zero-/one-based annotation offset
+  before slicing, and preserves raw annotations for auditing.
 - `5-validate-mit-bih-50k.R`: validates structure and exact content equality
   between the full R and Python artifacts.
 

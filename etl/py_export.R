@@ -4,7 +4,7 @@
 ## Reads the R `.RData` datasets (mini in data/, full in harbinger/) and writes
 ## Python-native artifacts, mirroring the pytspredit/tspredit/tspredbench layout:
 ##   - mini   -> CSV (tidy long: series + the frame's own columns) for pyharbinger
-##   - full   -> CSV.GZ (same schema) hosted in this repo under python/
+##   - full   -> streamed CSV.GZ; scale artifacts go to release-assets/
 ##   - manifest.json {kind, columns, series_mini, n_series_full, full_url}
 ##
 ## Usage: Rscript etl/py_export.R  [dataset_name]   (from the united repo root)
@@ -14,11 +14,19 @@
 suppressMessages(library(jsonlite))
 
 RAW_BASE <- "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python"
+RELEASE_TAG <- "mit-bih-motif-benchmarks-v1"
+RELEASE_BASE <- sprintf(
+  "https://github.com/cefet-rj-dal/united/releases/download/%s",
+  RELEASE_TAG
+)
+RELEASE_DATASETS <- c("mit_bih_350k", "mit_bih_650k")
 PYHARB_DATA <- "C:/Git/dal/pyharbinger/src/pyharbinger/data/united"
 FULL_OUT <- "python"
+RELEASE_OUT <- "release-assets"
 
 dir.create(PYHARB_DATA, recursive = TRUE, showWarnings = FALSE)
 dir.create(FULL_OUT, recursive = TRUE, showWarnings = FALSE)
+dir.create(RELEASE_OUT, recursive = TRUE, showWarnings = FALSE)
 
 # Flatten a named list of data frames into one tidy long data frame with a
 # leading `series` column. All frames in a dataset share the same columns.
@@ -46,12 +54,37 @@ load_one <- function(path, name) {
   get(name, envir = e)
 }
 
+write_series_csv_gz <- function(obj, path) {
+  connection <- gzfile(path, "w")
+  on.exit(close(connection), add = TRUE)
+  names_vec <- names(obj)
+  if (is.null(names_vec)) names_vec <- as.character(seq_along(obj))
+  columns <- unique(unlist(lapply(obj, names)))
+  for (index in seq_along(obj)) {
+    frame <- as.data.frame(obj[[index]], stringsAsFactors = FALSE)
+    missing <- setdiff(columns, names(frame))
+    for (column in missing) frame[[column]] <- NA
+    frame <- frame[, columns, drop = FALSE]
+    frame <- cbind(series = names_vec[[index]], frame, stringsAsFactors = FALSE)
+    utils::write.table(
+      frame,
+      connection,
+      sep = ",",
+      row.names = FALSE,
+      col.names = index == 1L,
+      append = index > 1L,
+      na = "",
+      qmethod = "double"
+    )
+  }
+  invisible(path)
+}
+
 export_dataset <- function(name) {
   mini <- load_one(file.path("data", paste0(name, ".RData")), name)
   full <- load_one(file.path("harbinger", paste0(name, ".RData")), name)
 
   mini_df <- flatten_series(mini)
-  full_df <- flatten_series(full)
   metadata_names <- setdiff(
     names(attributes(full)),
     c("names", "class")
@@ -61,18 +94,23 @@ export_dataset <- function(name) {
   # mini -> pyharbinger CSV
   utils::write.csv(mini_df, file.path(PYHARB_DATA, paste0(name, ".csv")),
                    row.names = FALSE, na = "")
-  # full -> gzipped CSV hosted here
-  gz <- gzfile(file.path(FULL_OUT, paste0(name, ".csv.gz")), "w")
-  utils::write.csv(full_df, gz, row.names = FALSE, na = "")
-  close(gz)
+  is_release <- name %in% RELEASE_DATASETS
+  full_dir <- if (is_release) RELEASE_OUT else FULL_OUT
+  full_path <- file.path(full_dir, paste0(name, ".csv.gz"))
+  write_series_csv_gz(full, full_path)
+  full_url <- sprintf(
+    "%s/%s.csv.gz",
+    if (is_release) RELEASE_BASE else RAW_BASE,
+    name
+  )
 
   list(
     kind = "frame_list",
     columns = colnames(as.data.frame(mini[[1]])),
     series_mini = if (is.null(names(mini))) as.character(seq_along(mini)) else names(mini),
     n_series_full = length(full),
-    full_rows = nrow(full_df),
-    full_url = sprintf("%s/%s.csv.gz", RAW_BASE, name),
+    full_rows = sum(vapply(full, nrow, integer(1))),
+    full_url = full_url,
     metadata = metadata
   )
 }
@@ -87,6 +125,7 @@ manifest <- if (file.exists(manifest_path)) {
 } else {
   list()
 }
+manifest <- manifest[intersect(names(manifest), all_names)]
 
 for (nm in targets) {
   message("==> ", nm)

@@ -42,7 +42,7 @@ if (length(mit_bih_split) == 0 && file.exists(mit_bih_bundle)) {
   run_script("ETL/mit-bih/1-extract-split-bundle.R")
 }
 run_script("ETL/mit-bih/3-load-mit-bih.R")
-run_script("etl/mit-bih/4-load-mit-bih-50k.R")
+run_script("etl/mit-bih/4-load-mit-bih-benchmarks.R")
 
 # Numenta Anomaly Benchmark (NAB)
 run_script("ETL/numenta/1-extract-numenta.R")
@@ -68,65 +68,6 @@ run_script("ETL/ucr_anomaly/3-load-ucr-power-demand.R")
 # Yahoo Webscope S5
 run_script("ETL/yahoo/3-load-yahoo.R")
 
+run_script("etl/r_export.R")
 message("ETL complete.")
-
-
-
-#########################################################
-## ETL - Build mini RData files for package data/
-## - Input: harbinger/*.RData (full datasets)
-## - Output: data/*.RData (mini datasets)
-## - Rules:
-##   - data.frame: keep first 30 rows
-##   - list: keep only first element; if it is data.frame, keep first 30 rows
-##   - attr(url) points to full dataset in harbinger on GitHub
-#########################################################
-
-harbinger_dir <- "harbinger"
-output_dir <- "data"
-
-if (!dir.exists(harbinger_dir)) {
-  stop("Missing harbinger/ directory.")
-}
-dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
-
-make_mini <- function(obj) {
-  if (is.data.frame(obj)) {
-    return(utils::head(obj, 30))
-  }
-  if (is.list(obj)) {
-    if (length(obj) == 0) return(obj)
-    first <- obj[[1]]
-    if (is.data.frame(first)) {
-      first <- utils::head(first, 30)
-    }
-    out <- list(first)
-    names(out) <- names(obj)[1]
-    return(out)
-  }
-  obj
-}
-
-files <- list.files(harbinger_dir, pattern = "\\.RData$", full.names = TRUE)
-if (length(files) == 0) {
-  stop("No .RData files found in harbinger/.")
-}
-
-for (f in files) {
-  env <- new.env(parent = emptyenv())
-  load(f, envir = env)
-  obj_names <- ls(env)
-  if (length(obj_names) == 0) next
-  obj_names <- obj_names[order(obj_names)]
-  name <- obj_names[[1]]
-  obj <- get(name, envir = env)
-  mini <- make_mini(obj)
-  attr(mini, "url") <- sprintf(
-    "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/harbinger/%s",
-    basename(f)
-  )
-  assign(name, mini)
-  save(list = name, file = file.path(output_dir, basename(f)), compress = "xz")
-  rm(list = name)
-}
 
