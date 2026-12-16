@@ -2,7 +2,7 @@ ETL: Standardized MIT-BIH Motif Benchmarks
 
 Overview
 - Origin: MIT‑BIH Arrhythmia Database (downloaded RData bundle).
-- Goal: publish the first standardized, motif-labeled real-signal benchmark in three experimental scales while retaining V2 as the original historical example.
+- Goal: publish the first standardized, motif-labeled real-signal benchmark in three experimental scales.
 - Benchmark schema: `idx`, `value`, `event`, `seq`, `seqlen`, `sample`, `raw_event`, `raw_seq`, `annotation_type`, and `subject`.
 
 Source Data
@@ -10,7 +10,6 @@ Source Data
 - Split into per-record files stored in `ETL/mit-bih/source/` as `MIT-BIH-<name>.RData`.
 
 Final Data (published in package)
-- `harbinger/mit_bih_V2.RData`
 - `harbinger/mit_bih_50k.RData`: frozen samples 50,001--100,000 from both
   leads of 39 independent subjects (78 series).
 - `harbinger/mit_bih_350k.RData`: samples 1--350,000 from the same cohort.
@@ -18,7 +17,6 @@ Final Data (published in package)
 
 ETL Code
 - `1-extract-split-bundle.R`: splits the original bundle into per-record RData files.
-- `3-load-mit-bih.R`: retains the original V2 example dataset.
 - `4-load-mit-bih-benchmarks.R`: builds the standardized 50k, 350k, and 650k
   motif benchmarks, corrects the historical zero-/one-based annotation offset
   before slicing, and preserves raw annotations for auditing.

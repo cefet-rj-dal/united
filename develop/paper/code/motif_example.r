@@ -1,12 +1,9 @@
-"""
-#' @title Motif Example — MIT‑BIH V2 (Paper Figure)
+#' @title Motif Example — MIT-BIH standardized benchmark (Paper Figure)
 #' @description Example used to render figures for motif discovery using SAX on
-#'     a slice of MIT‑BIH V2 ECG data.
+#'     a slice of the standardized MIT-BIH ECG benchmark.
 #' @references Lin, J., Keogh, E., Wei, L., & Lonardi, S. (2007). Experiencing
 #'     SAX: a novel symbolic representation of time series. Data Mining and
 #'     Knowledge Discovery, 15(2), 107–144.
-"""
-
 library(united)
 library(daltoolbox)
 library(daltoolboxdp)
@@ -15,8 +12,9 @@ library(tspredit)
 library(ggplot2)
 
 # Detection ----------------------------------------
-data(mit_bih_V2)
-data <- mit_bih_V2$r102_V2[207000:209000,]
+data(mit_bih_350k, package = "harbinger")
+mit_bih_350k <- loadfulldata(mit_bih_350k)
+data <- mit_bih_350k$r102_V2[207000:209000,]
 series <- data$value
 
 # Train and detect
