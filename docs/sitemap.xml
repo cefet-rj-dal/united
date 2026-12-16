@@ -10,10 +10,10 @@
 <url><loc>/reference/A4Benchmark.html</loc></url>
 <url><loc>/reference/gecco.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
-<url><loc>/reference/mit_bih_MLII.html</loc></url>
-<url><loc>/reference/mit_bih_V1.html</loc></url>
+<url><loc>/reference/mit_bih_50k.html</loc></url>
+<url><loc>/reference/mit_bih_350k.html</loc></url>
+<url><loc>/reference/mit_bih_650k.html</loc></url>
 <url><loc>/reference/mit_bih_V2.html</loc></url>
-<url><loc>/reference/mit_bih_V5.html</loc></url>
 <url><loc>/reference/nab_artificialWithAnomaly.html</loc></url>
 <url><loc>/reference/nab_realAWSCloudwatch.html</loc></url>
 <url><loc>/reference/nab_realAdExchange.html</loc></url>

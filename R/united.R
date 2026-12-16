@@ -515,49 +515,68 @@
 "ucr_power_demand"
 
 
-#' @name mit_bih_MLII
-#' @title MIT-BIH Arrhythmia Database – MLII Lead
+#' @name mit_bih_50k
+#' @title MIT-BIH motif benchmark – 50,000 observations
 #' @description
-#' Data collection with real-world time-series.
-#'     MIT-BIH Arrhythmia Database (MIT-BIH).
+#' Audited motif-discovery benchmark derived from the MIT-BIH Arrhythmia Database.
 #'     See \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}
 #'     for detailed guidance on using this package and the other datasets available in it.
 #'     Labels available? Yes
 #' @docType data
-#' @details This package ships a mini version of the dataset. Use loadfulldata() to download and load the full dataset from the URL stored in attr(url).
-#' @usage data(mit_bih_MLII)
-#' @format A list of time series from the MLII sensor of the MIT-BIH Arrhythmia Database.
+#' @details Contains 78 series from 39 subjects, using observations 50,001 through 100,000. Beat-event references were corrected during auditing and raw annotations were preserved.
+#' @usage data(mit_bih_50k)
+#' @format A list of 78 labeled ECG time series with 50,000 observations each.
 #' @keywords datasets
 #' @references MIT-BIH Arrhythmia Database (MIT-BIH). See also: Moody, G. B., & Mark, R. G. (2001).
 #'     The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine, 20(3), 45–50.
 #' @source \href{https://doi.org/10.1109/51.932724}{MIT-BIH}
 #' @examples
-#' data(mit_bih_MLII)
-#' data <- mit_bih_MLII[[1]]
+#' data(mit_bih_50k)
+#' data <- mit_bih_50k[[1]]
 #' series <- data$value
-"mit_bih_MLII"
+"mit_bih_50k"
 
-#' @name mit_bih_V1
-#' @title MIT-BIH Arrhythmia Database – V1 Lead
+#' @name mit_bih_350k
+#' @title MIT-BIH motif benchmark – 350,000 observations
 #' @description
-#' Data collection with real-world time-series.
-#'     MIT-BIH Arrhythmia Database (MIT-BIH).
+#' Medium-scale audited motif-discovery benchmark derived from the MIT-BIH Arrhythmia Database.
 #'     See \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}
 #'     for detailed guidance on using this package and the other datasets available in it.
 #'     Labels available? Yes
 #' @docType data
-#' @details This package ships a mini version of the dataset. Use loadfulldata() to download and load the full dataset from the URL stored in attr(url).
-#' @usage data(mit_bih_V1)
-#' @format A list of time series from the V1 sensor of the MIT-BIH Arrhythmia Database.
+#' @details Contains the first 350,000 observations from the same 78 series and 39 subjects used at the other benchmark scales. Beat-event references were corrected during auditing and raw annotations were preserved.
+#' @usage data(mit_bih_350k)
+#' @format A list of 78 labeled ECG time series with 350,000 observations each.
 #' @keywords datasets
 #' @references MIT-BIH Arrhythmia Database (MIT-BIH). See also: Moody, G. B., & Mark, R. G. (2001).
 #'     The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine, 20(3), 45–50.
 #' @source \href{https://doi.org/10.1109/51.932724}{MIT-BIH}
 #' @examples
-#' data(mit_bih_V1)
-#' data <- mit_bih_V1[[1]]
+#' data(mit_bih_350k)
+#' data <- mit_bih_350k[[1]]
 #' series <- data$value
-"mit_bih_V1"
+"mit_bih_350k"
+
+#' @name mit_bih_650k
+#' @title MIT-BIH motif benchmark – 650,000 observations
+#' @description
+#' Full-record audited motif-discovery benchmark derived from the MIT-BIH Arrhythmia Database.
+#'     See \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}
+#'     for detailed guidance on using this package and the other datasets available in it.
+#'     Labels available? Yes
+#' @docType data
+#' @details Contains all 650,000 observations from the same 78 series and 39 subjects used at the other benchmark scales. Beat-event references were corrected during auditing and raw annotations were preserved.
+#' @usage data(mit_bih_650k)
+#' @format A list of 78 labeled ECG time series with 650,000 observations each.
+#' @keywords datasets
+#' @references MIT-BIH Arrhythmia Database (MIT-BIH). See also: Moody, G. B., & Mark, R. G. (2001).
+#'     The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine, 20(3), 45–50.
+#' @source \href{https://doi.org/10.1109/51.932724}{MIT-BIH}
+#' @examples
+#' data(mit_bih_650k)
+#' data <- mit_bih_650k[[1]]
+#' series <- data$value
+"mit_bih_650k"
 
 #' @name mit_bih_V2
 #' @title MIT-BIH Arrhythmia Database – V2 Lead
@@ -580,27 +599,4 @@
 #' data <- mit_bih_V2[[1]]
 #' series <- data$value
 "mit_bih_V2"
-
-#' @name mit_bih_V5
-#' @title MIT-BIH Arrhythmia Database – V5 Lead
-#' @description
-#' Data collection with real-world time-series.
-#'     MIT-BIH Arrhythmia Database (MIT-BIH).
-#'     See \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}
-#'     for detailed guidance on using this package and the other datasets available in it.
-#'     Labels available? Yes
-#' @docType data
-#' @details This package ships a mini version of the dataset. Use loadfulldata() to download and load the full dataset from the URL stored in attr(url).
-#' @usage data(mit_bih_V5)
-#' @format A list of time series from the V5 sensor of the MIT-BIH Arrhythmia Database.
-#' @keywords datasets
-#' @references MIT-BIH Arrhythmia Database (MIT-BIH). See also: Moody, G. B., & Mark, R. G. (2001).
-#'     The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine, 20(3), 45–50.
-#' @source \href{https://doi.org/10.1109/51.932724}{MIT-BIH}
-#' @examples
-#' data(mit_bih_V5)
-#' data <- mit_bih_V5[[1]]
-#' series <- data$value
-"mit_bih_V5"
-
 

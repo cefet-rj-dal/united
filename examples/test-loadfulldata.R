@@ -23,20 +23,20 @@ data(gecco)
 gecco <- loadfulldata(gecco)
 
 # 6
-data(mit_bih_MLII)
-mit_bih_MLII <- loadfulldata(mit_bih_MLII)
+data(mit_bih_50k)
+mit_bih_50k <- loadfulldata(mit_bih_50k)
 
 # 7
-data(mit_bih_V1)
-mit_bih_V1 <- loadfulldata(mit_bih_V1)
+data(mit_bih_350k)
+mit_bih_350k <- loadfulldata(mit_bih_350k)
 
 # 8
-data(mit_bih_V2)
-mit_bih_V2 <- loadfulldata(mit_bih_V2)
+data(mit_bih_650k)
+mit_bih_650k <- loadfulldata(mit_bih_650k)
 
 # 9
-data(mit_bih_V5)
-mit_bih_V5 <- loadfulldata(mit_bih_V5)
+data(mit_bih_V2)
+mit_bih_V2 <- loadfulldata(mit_bih_V2)
 
 # 10
 data(nab_artificialWithAnomaly)
